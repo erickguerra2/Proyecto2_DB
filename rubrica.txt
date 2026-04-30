@@ -1,0 +1,200 @@
+Rúbrica Proyecto 3
+Rúbrica Proyecto 3
+Criterios	Calificaciones	Puntos
+Definición de nodos con labels y propiedades
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Definición de tipos de relaciones con propiedades
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Implementación de todos los tipos de datos
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Carga de data (csv)
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Datos previamente cargados en BD
+ver una descripción más detallada
+
+Con marcas
+2 pts
+
+Sin marcas
+0 pts
+/2 pts
+Cumple con cantidad de nodos estipulada
+ver una descripción más detallada
+
+Con marcas
+2 pts
+
+Sin marcas
+0 pts
+/2 pts
+Grafo conexo
+ver una descripción más detallada
+
+Con marcas
+1 pts
+
+Sin marcas
+0 pts
+/1 pts
+Implementación de temática correcta
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Creación de nodos con 1 label
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Creación de nodos con 2+ labels
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Creación de nodos con propiedades
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Visualización de Nodos
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+actualización de propiedades (nodos)
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Creación de relación con propiedades
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Actualización de relaciones (dirección, nodos y/o propiedades)
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Eliminación de nodos
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Eliminación de relaciones
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Eliminación de propiedades de nodos)
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Eliminación de propiedades de relaciones
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts
+Consultas Cypher
+ver una descripción más detallada
+
+Con marcas
+15 pts
+
+Sin marcas
+0 pts
+/15 pts
+Implementación Algoritmo Data Science
+ver una descripción más detallada
+
+Con marcas
+10 pts
+
+Sin marcas
+0 pts
+/10 pts
+Interfaz Excepcional
+ver una descripción más detallada
+
+Con marcas
+5 pts
+
+Sin marcas
+0 pts
+/5 pts

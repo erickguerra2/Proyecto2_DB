@@ -14,34 +14,33 @@ export default function RightSidebar() {
   }, []);
 
   return (
-    <aside className="w-72 flex-shrink-0 space-y-4 sticky top-6 self-start">
+    <aside className="w-80 flex-shrink-0 space-y-5 sticky top-6 self-start">
       {/* Trending */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-        <div className="flex items-center gap-2 mb-4">
-          <TrendingUp size={15} className="text-violet-400" />
-          <h3 className="text-white font-semibold text-sm">Tendencias</h3>
+      <div className="bg-pin-fog rounded-pin-card p-5">
+        <div className="flex items-center justify-center mb-4">
+          <h3 className="text-pin-plum font-bold text-sm tracking-tight text-center">Tendencias para ti</h3>
         </div>
         <div className="space-y-4">
           {trending.length === 0
             ? [...Array(5)].map((_, i) => (
                 <div key={i} className="space-y-1 skeleton">
-                  <div className="h-2 bg-zinc-800 rounded w-1/3" />
-                  <div className="h-3 bg-zinc-800 rounded w-1/2" />
-                  <div className="h-2 bg-zinc-800 rounded w-1/4" />
+                  <div className="h-2 bg-pin-sand rounded w-1/3" />
+                  <div className="h-3 bg-pin-sand rounded w-1/2" />
+                  <div className="h-2 bg-pin-sand rounded w-1/4" />
                 </div>
               ))
             : trending.slice(0, 6).map((tag, i) => (
-                <div key={tag.name} className="flex items-start justify-between group cursor-pointer">
+                <div key={tag.name} className="flex items-start justify-between group cursor-pointer hover:bg-pin-sand -mx-2 px-2 py-1.5 rounded-xl transition-colors">
                   <div>
-                    <p className="text-zinc-600 text-xs">#{i + 1} tendencia</p>
-                    <p className="text-white text-sm font-semibold group-hover:text-violet-300 transition-colors">
+                    <p className="text-pin-olive text-[11px] font-medium leading-tight">#{i + 1} tendencia</p>
+                    <p className="text-pin-plum text-sm font-bold group-hover:underline transition-colors mt-0.5">
                       #{tag.name}
                     </p>
-                    <p className="text-zinc-500 text-xs">{tag.postCount?.toLocaleString()} posts</p>
+                    <p className="text-pin-olive text-[11px] leading-tight mt-0.5">{tag.postCount?.toLocaleString()} posts</p>
                   </div>
                   {tag.isTrending && (
-                    <span className="text-xs bg-violet-600/20 text-violet-400 border border-violet-500/20 px-2 py-0.5 rounded-full flex-shrink-0">
-                      Hot
+                    <span className="text-[10px] bg-pin-wash text-pin-plum border border-pin-border/20 px-2 py-0.5 rounded-full font-bold ml-2">
+                      HOT
                     </span>
                   )}
                 </div>
@@ -50,19 +49,18 @@ export default function RightSidebar() {
       </div>
 
       {/* Suggestions */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5">
-        <div className="flex items-center gap-2 mb-4">
-          <UserPlus size={15} className="text-violet-400" />
-          <h3 className="text-white font-semibold text-sm">A quién seguir</h3>
+      <div className="bg-pin-fog rounded-pin-card p-5">
+        <div className="flex items-center justify-center mb-4">
+          <h3 className="text-pin-plum font-bold text-sm tracking-tight text-center">A quién seguir</h3>
         </div>
         <div className="space-y-4">
           {suggestions.length === 0
             ? [...Array(4)].map((_, i) => (
                 <div key={i} className="flex items-center gap-2 skeleton">
-                  <div className="w-9 h-9 bg-zinc-800 rounded-full flex-shrink-0" />
+                  <div className="w-10 h-10 bg-pin-sand rounded-full flex-shrink-0" />
                   <div className="flex-1 space-y-1">
-                    <div className="h-3 bg-zinc-800 rounded w-3/4" />
-                    <div className="h-2 bg-zinc-800 rounded w-1/2" />
+                    <div className="h-3 bg-pin-sand rounded w-3/4" />
+                    <div className="h-2 bg-pin-sand rounded w-1/2" />
                   </div>
                 </div>
               ))
@@ -93,27 +91,27 @@ function SuggestionRow({ user }) {
       onClick={() => navigate(`/profile/${user.username}`)}
     >
       <div
-        className="w-9 h-9 rounded-full flex-shrink-0 flex items-center justify-center text-white text-xs font-bold"
+        className="w-10 h-10 rounded-full flex-shrink-0 flex items-center justify-center text-white text-xs font-bold ring-2 ring-transparent group-hover:ring-pin-focus/30 transition-all"
         style={{ backgroundColor: color }}
       >
         {initials}
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-white text-xs font-medium truncate group-hover:text-violet-300 transition-colors flex items-center gap-1">
-          @{user.username}
-          {user.isVerified && <BadgeCheck size={11} className="text-violet-400" />}
+        <p className="text-pin-plum text-[13px] font-bold truncate group-hover:underline transition-colors flex items-center gap-1">
+          {user.username}
+          {user.isVerified && <BadgeCheck size={11} className="text-pin-focus" />}
         </p>
-        <p className="text-zinc-500 text-xs">{user.followers?.toLocaleString()} seguidores</p>
+        <p className="text-pin-olive text-[11px] mt-0.5">{user.followers?.toLocaleString()} seguidores</p>
       </div>
       <button
         onClick={handleFollow}
-        className={`text-xs px-3 py-1 rounded-full font-semibold flex-shrink-0 transition-all ${
+        className={`text-sm px-4 py-2 rounded-pin font-semibold flex-shrink-0 transition-all ${
           following
-            ? "bg-zinc-700 text-zinc-300"
-            : "bg-violet-600 hover:bg-violet-500 text-white"
+            ? "bg-pin-plum text-white hover:bg-pin-plum/90"
+            : "bg-pin-sand hover:bg-pin-border/40 text-pin-plum"
         }`}
       >
-        {following ? "✓" : "Seguir"}
+        {following ? "Siguiendo" : "Seguir"}
       </button>
     </div>
   );

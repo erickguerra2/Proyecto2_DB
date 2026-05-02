@@ -11,9 +11,9 @@ import AdminPanel from "./pages/AdminPanel";
 
 export default function App() {
   return (
-    <div className="min-h-screen flex bg-zinc-950">
+    <div className="min-h-screen flex bg-white">
       <Sidebar />
-      <main className="ml-64 flex-1 min-h-screen">
+      <main className="ml-64 flex-1 min-h-screen pt-4">
         <Routes>
           <Route path="/"                   element={<Feed />} />
           <Route path="/explore"            element={<Explore />} />

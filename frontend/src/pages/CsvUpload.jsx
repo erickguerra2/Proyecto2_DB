@@ -1,6 +1,6 @@
 import { useState, useRef } from "react";
 import { uploadCsv } from "../api/client";
-import { Upload, Download, FileText, CheckCircle } from "lucide-react";
+import { Upload, Download, FileText, CheckCircle, User, FileText as PostIcon, MessageSquare, Hash, Users } from "lucide-react";
 
 const NODE_TYPES = ["User","Post","Comment","Hashtag","Group"];
 
@@ -20,7 +20,13 @@ const TEMPLATE_EXAMPLE = {
   Group:   "grp-9001,Mi Grupo,Descripción del grupo,2026-04-30,1,False,tecnología,5.0",
 };
 
-const TYPE_ICON = { User:"👤", Post:"📝", Comment:"💬", Hashtag:"#️⃣", Group:"👥" };
+const TYPE_ICON = { 
+  User: <User size={16} className="inline mr-1" />, 
+  Post: <PostIcon size={16} className="inline mr-1" />, 
+  Comment: <MessageSquare size={16} className="inline mr-1" />, 
+  Hashtag: <Hash size={16} className="inline mr-1" />, 
+  Group: <Users size={16} className="inline mr-1" /> 
+};
 
 export default function CsvUpload() {
   const [nodeType, setNodeType] = useState("User");
@@ -36,7 +42,7 @@ export default function CsvUpload() {
     try {
       const res = await uploadCsv(file, nodeType);
       setResult(res.data);
-      setMsg(`✓ ${res.data.mensaje}`);
+      setMsg(`${res.data.mensaje}`);
       setFile(null);
       if (fileRef.current) fileRef.current.value = "";
     } catch (e) {
@@ -56,16 +62,16 @@ export default function CsvUpload() {
   const isOk = msg && !msg.startsWith("Error");
 
   return (
-    <div className="px-8 py-6 max-w-2xl mx-auto">
-      <div className="sticky top-0 z-10 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/60 -mx-1 px-1 py-4 mb-6">
-        <h1 className="text-white font-bold text-xl">Cargar CSV</h1>
-        <p className="text-zinc-500 text-sm">Importa nodos nuevos a Neo4j desde un archivo CSV</p>
+    <div className="px-8 py-6 w-full">
+      <div className="sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-pin-fog/60 -mx-1 px-1 py-4 mb-6">
+        <h1 className="text-pin-plum font-bold text-xl">Cargar CSV</h1>
+        <p className="text-pin-border text-sm">Importa nodos nuevos a Neo4j desde un archivo CSV</p>
       </div>
 
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-6 space-y-6">
+      <div className="bg-white border border-pin-fog rounded-2xl p-6 space-y-6">
         {/* Node type selector */}
         <div>
-          <label className="text-xs text-zinc-400 font-medium block mb-2">Tipo de nodo</label>
+          <label className="text-xs text-pin-olive font-medium block mb-2">Tipo de nodo</label>
           <div className="flex gap-2 flex-wrap">
             {NODE_TYPES.map(t => (
               <button
@@ -73,8 +79,8 @@ export default function CsvUpload() {
                 onClick={() => { setNodeType(t); setResult(null); setMsg(""); }}
                 className={`px-4 py-2 rounded-xl text-sm font-medium border transition-all flex items-center gap-1.5 ${
                   nodeType === t
-                    ? "bg-violet-600 border-violet-500 text-white"
-                    : "bg-zinc-800 border-zinc-700 text-zinc-300 hover:border-zinc-600"
+                    ? "bg-pin-red border-pin-red text-white"
+                    : "bg-pin-fog border-pin-sand text-pin-plum hover:border-pin-olive"
                 }`}
               >
                 <span>{TYPE_ICON[t]}</span> {t}
@@ -84,10 +90,10 @@ export default function CsvUpload() {
         </div>
 
         {/* Format info */}
-        <div className="bg-zinc-800/60 border border-zinc-700/50 rounded-xl p-4">
+        <div className="bg-pin-fog/60 border border-pin-sand/50 rounded-xl p-4">
           <div className="flex items-center justify-between mb-2">
-            <p className="text-xs text-zinc-400">
-              Columnas para <span className="text-violet-400 font-semibold">{nodeType}</span>
+            <p className="text-xs text-pin-olive">
+              Columnas para <span className="text-pin-focus font-semibold">{nodeType}</span>
             </p>
             <button
               onClick={downloadTemplate}
@@ -97,16 +103,16 @@ export default function CsvUpload() {
             </button>
           </div>
           <code className="text-xs text-emerald-400 break-all block">{TEMPLATE_HEADERS[nodeType]}</code>
-          <p className="text-xs text-zinc-500 mt-2">
+          <p className="text-xs text-pin-border mt-2">
             Listas separadas con <code className="text-yellow-400">|</code> · Booleanos: <code className="text-yellow-400">True/False</code>
           </p>
         </div>
 
         {/* File upload */}
         <div>
-          <label className="text-xs text-zinc-400 font-medium block mb-2">Archivo CSV</label>
+          <label className="text-xs text-pin-olive font-medium block mb-2">Archivo CSV</label>
           <div className={`border-2 border-dashed rounded-xl p-8 text-center transition-all ${
-            file ? "border-violet-500/50 bg-violet-600/5" : "border-zinc-700 hover:border-zinc-600"
+            file ? "border-pin-red/50 bg-pin-red/5" : "border-pin-sand hover:border-pin-olive"
           }`}>
             <input
               ref={fileRef}
@@ -118,18 +124,18 @@ export default function CsvUpload() {
             />
             <label htmlFor="csv-file" className="cursor-pointer">
               {file ? (
-                <div className="flex items-center justify-center gap-2 text-violet-400">
+                <div className="flex items-center justify-center gap-2 text-pin-focus">
                   <FileText size={20} />
                   <div className="text-left">
                     <p className="text-sm font-medium">{file.name}</p>
-                    <p className="text-xs text-zinc-500">{(file.size / 1024).toFixed(1)} KB</p>
+                    <p className="text-xs text-pin-border">{(file.size / 1024).toFixed(1)} KB</p>
                   </div>
                 </div>
               ) : (
                 <div>
-                  <Upload size={24} className="mx-auto text-zinc-600 mb-2" />
-                  <p className="text-sm text-zinc-400">Haz clic para seleccionar un CSV</p>
-                  <p className="text-xs text-zinc-600 mt-1">o arrastra el archivo aquí</p>
+                  <Upload size={24} className="mx-auto text-pin-olive mb-2" />
+                  <p className="text-sm text-pin-olive">Haz clic para seleccionar un CSV</p>
+                  <p className="text-xs text-pin-olive mt-1">o arrastra el archivo aquí</p>
                 </div>
               )}
             </label>
@@ -160,19 +166,19 @@ export default function CsvUpload() {
         )}
 
         {result && (
-          <div className="bg-zinc-800 rounded-xl p-4">
-            <p className="text-zinc-400 text-sm">
-              Nodos cargados: <span className="text-violet-400 font-bold text-base">{result.total}</span>
+          <div className="bg-pin-fog rounded-xl p-4">
+            <p className="text-pin-olive text-sm">
+              Nodos cargados: <span className="text-pin-focus font-bold text-base">{result.total}</span>
             </p>
           </div>
         )}
       </div>
 
       {/* Carga masiva */}
-      <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 mt-4 space-y-3">
-        <h2 className="text-white font-semibold text-sm">Carga masiva inicial (5,000+ nodos)</h2>
-        <p className="text-sm text-zinc-400">Ejecutar una vez para cargar todos los datos a AuraDB:</p>
-        <div className="bg-zinc-800 rounded-xl p-4 space-y-1.5">
+      <div className="bg-white border border-pin-fog rounded-2xl p-5 mt-4 space-y-3">
+        <h2 className="text-pin-plum font-semibold text-sm">Carga masiva inicial (5,000+ nodos)</h2>
+        <p className="text-sm text-pin-olive">Ejecutar una vez para cargar todos los datos a AuraDB:</p>
+        <div className="bg-pin-fog rounded-xl p-4 space-y-1.5">
           {["cd data/", "pip install -r requirements.txt", "python generate_data.py", "python load_data.py"].map(cmd => (
             <code key={cmd} className="text-xs text-emerald-400 block">$ {cmd}</code>
           ))}

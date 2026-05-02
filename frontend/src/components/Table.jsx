@@ -1,24 +1,24 @@
 export default function Table({ rows }) {
   if (!rows || rows.length === 0)
-    return <p className="text-gray-500 text-sm mt-2">Sin resultados.</p>;
+    return <p className="text-pin-olive text-sm mt-2 font-medium">Sin resultados.</p>;
 
   const keys = Object.keys(rows[0]);
 
   const fmt = (v) => {
-    if (v === null || v === undefined) return <span className="text-gray-600">—</span>;
-    if (typeof v === "boolean") return <span className={v ? "text-green-400" : "text-red-400"}>{String(v)}</span>;
-    if (Array.isArray(v)) return <span className="text-yellow-300">[{v.join(", ")}]</span>;
-    if (typeof v === "object") return <span className="text-purple-300">{JSON.stringify(v)}</span>;
-    return String(v);
+    if (v === null || v === undefined) return <span className="text-pin-border font-medium">—</span>;
+    if (typeof v === "boolean") return <span className={`font-semibold ${v ? "text-pin-green" : "text-pin-red"}`}>{String(v)}</span>;
+    if (Array.isArray(v)) return <span className="text-pin-focus font-medium">[{v.join(", ")}]</span>;
+    if (typeof v === "object") return <span className="text-purple-600 font-medium">{JSON.stringify(v)}</span>;
+    return <span className="text-pin-plum font-medium">{String(v)}</span>;
   };
 
   return (
-    <div className="overflow-x-auto mt-3">
+    <div className="overflow-x-auto">
       <table className="w-full text-sm border-collapse">
         <thead>
-          <tr className="border-b border-gray-700">
+          <tr className="border-b-2 border-pin-border/30">
             {keys.map((k) => (
-              <th key={k} className="text-left px-3 py-2 text-gray-400 font-semibold whitespace-nowrap">
+              <th key={k} className="text-left px-4 py-3 text-pin-olive font-bold whitespace-nowrap bg-pin-fog/30">
                 {k}
               </th>
             ))}
@@ -26,9 +26,9 @@ export default function Table({ rows }) {
         </thead>
         <tbody>
           {rows.map((row, i) => (
-            <tr key={i} className="border-b border-gray-800 hover:bg-gray-800/50">
+            <tr key={i} className="border-b border-pin-fog hover:bg-pin-sand/50 transition-colors">
               {keys.map((k) => (
-                <td key={k} className="px-3 py-2 whitespace-nowrap max-w-xs truncate">
+                <td key={k} className="px-4 py-3 whitespace-nowrap max-w-xs truncate">
                   {fmt(row[k])}
                 </td>
               ))}
@@ -36,7 +36,6 @@ export default function Table({ rows }) {
           ))}
         </tbody>
       </table>
-      <p className="text-xs text-gray-600 mt-2">{rows.length} fila(s)</p>
     </div>
   );
 }

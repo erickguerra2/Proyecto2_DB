@@ -39,7 +39,7 @@ function Tab1() {
     try {
       const properties = Object.fromEntries(fields.filter((f) => f.k).map((f) => [f.k, f.v]));
       const res = await createRelationship({ fromId, toId, type, properties });
-      setMsg(`✓ Relación ${type} creada (id: ${res.data.r?._id})`);
+      setMsg(`Relación ${type} creada (id: ${res.data.r?._id})`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
@@ -138,7 +138,7 @@ function Tab3() {
     try {
       const properties = Object.fromEntries(fields.filter((f) => f.k).map((f) => [f.k, f.v]));
       await updateRelProps(relId, properties);
-      setMsg(`✓ Props de relación ${relId} actualizadas`);
+      setMsg(`Props de relación ${relId} actualizadas`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
@@ -146,7 +146,7 @@ function Tab3() {
     try {
       const properties = Object.fromEntries(bulkFields.filter((f) => f.k).map((f) => [f.k, f.v]));
       const res = await bulkUpdateRelProps({ type: bulkType, properties });
-      setMsg(`✓ ${res.data.actualizados} relaciones actualizadas`);
+      setMsg(`${res.data.actualizados} relaciones actualizadas`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
@@ -196,7 +196,7 @@ function Tab4() {
     try {
       const propNames = propsStr.split(",").map((s) => s.trim()).filter(Boolean);
       await deleteRelProps(relId, propNames);
-      setMsg(`✓ Props eliminadas de relación ${relId}`);
+      setMsg(`Props eliminadas de relación ${relId}`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
@@ -204,7 +204,7 @@ function Tab4() {
     try {
       const propNames = bulkProps.split(",").map((s) => s.trim()).filter(Boolean);
       const res = await bulkDeleteRelProps({ type: bulkType, propNames });
-      setMsg(`✓ Props eliminadas de ${res.data.modificados} relaciones`);
+      setMsg(`Props eliminadas de ${res.data.modificados} relaciones`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
@@ -243,7 +243,7 @@ function Tab5() {
     if (!window.confirm(`¿Eliminar relación ${relId}?`)) return;
     try {
       await deleteRelationship(relId);
-      setMsg(`✓ Relación ${relId} eliminada`);
+      setMsg(`Relación ${relId} eliminada`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
@@ -251,7 +251,7 @@ function Tab5() {
     if (!window.confirm(`¿Eliminar ${bulkLimit} relaciones ${bulkType}?`)) return;
     try {
       const res = await bulkDeleteRelationships({ type: bulkType, limit: bulkLimit });
-      setMsg(`✓ ${res.data.eliminados} relaciones eliminadas`);
+      setMsg(`${res.data.eliminados} relaciones eliminadas`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 

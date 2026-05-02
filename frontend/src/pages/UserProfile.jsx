@@ -1,10 +1,14 @@
 import { useState, useEffect } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { getProfile, followUser } from "../api/client";
-import { BadgeCheck, ArrowLeft, Calendar, FileText } from "lucide-react";
+import { BadgeCheck, ArrowLeft, Calendar, FileText, Image as ImageIcon, Film, Heart } from "lucide-react";
 import { avatarColor } from "../components/PostCard";
 
-const mediaIcon = { image: "📷", video: "🎬", text: "📝" };
+const mediaIcon = { 
+  image: <ImageIcon size={20} className="text-pin-olive" />, 
+  video: <Film size={20} className="text-pin-olive" />, 
+  text: <FileText size={20} className="text-pin-olive" /> 
+};
 
 export default function UserProfile() {
   const { username } = useParams();
@@ -29,16 +33,16 @@ export default function UserProfile() {
   };
 
   if (loading) return (
-    <div className="px-8 py-6 max-w-2xl mx-auto animate-pulse space-y-4">
-      <div className="h-32 bg-zinc-800 rounded-2xl" />
-      <div className="h-6 bg-zinc-800 rounded w-1/3" />
-      <div className="h-4 bg-zinc-800 rounded w-2/3" />
+    <div className="px-8 py-6 w-full animate-pulse space-y-4">
+      <div className="h-32 bg-pin-fog rounded-2xl" />
+      <div className="h-6 bg-pin-fog rounded w-1/3" />
+      <div className="h-4 bg-pin-fog rounded w-2/3" />
     </div>
   );
 
   if (error) return (
-    <div className="px-8 py-6 max-w-2xl mx-auto text-center">
-      <p className="text-zinc-500 text-sm">{error}</p>
+    <div className="px-8 py-6 w-full text-center">
+      <p className="text-pin-border text-sm">{error}</p>
       <button onClick={() => navigate(-1)} className="mt-4 btn-primary btn">Volver</button>
     </div>
   );
@@ -49,11 +53,11 @@ export default function UserProfile() {
   const initials = (profile.username || "U").slice(0, 2).toUpperCase();
 
   return (
-    <div className="px-8 py-6 max-w-2xl mx-auto">
+    <div className="px-8 py-6 w-full">
       {/* Back */}
       <button
         onClick={() => navigate(-1)}
-        className="flex items-center gap-2 text-zinc-400 hover:text-white text-sm mb-4 transition-colors"
+        className="flex items-center gap-2 text-pin-olive hover:text-pin-plum text-sm mb-4 transition-colors"
       >
         <ArrowLeft size={16} /> Volver
       </button>
@@ -67,7 +71,7 @@ export default function UserProfile() {
       {/* Avatar + follow */}
       <div className="flex items-end justify-between -mt-8 px-4 mb-4">
         <div
-          className="w-20 h-20 rounded-2xl border-4 border-zinc-950 flex items-center justify-center text-white font-bold text-2xl shadow-xl"
+          className="w-20 h-20 rounded-2xl border-4 border-white flex items-center justify-center text-pin-plum font-bold text-2xl shadow-xl"
           style={{ backgroundColor: color }}
         >
           {initials}
@@ -76,25 +80,25 @@ export default function UserProfile() {
           onClick={handleFollow}
           className={`mb-2 px-5 py-2 rounded-xl font-semibold text-sm transition-all ${
             following
-              ? "bg-zinc-700 text-zinc-200 border border-zinc-600"
-              : "bg-violet-600 hover:bg-violet-500 text-white"
+              ? "bg-pin-sand text-pin-plum border border-pin-olive"
+              : "bg-pin-red hover:bg-pin-red text-pin-plum"
           }`}
         >
-          {following ? "Siguiendo ✓" : "Seguir"}
+          {following ? "Siguiendo " : "Seguir"}
         </button>
       </div>
 
       {/* Info */}
       <div className="px-2 mb-6">
-        <h1 className="text-white font-bold text-xl flex items-center gap-2">
+        <h1 className="text-pin-plum font-bold text-xl flex items-center gap-2">
           @{profile.username}
-          {profile.isVerified && <BadgeCheck size={18} className="text-violet-400" />}
+          {profile.isVerified && <BadgeCheck size={18} className="text-pin-focus" />}
         </h1>
         {profile.bio && (
-          <p className="text-zinc-300 text-sm mt-1 leading-relaxed">{profile.bio}</p>
+          <p className="text-pin-plum text-sm mt-1 leading-relaxed">{profile.bio}</p>
         )}
         {profile.birthDate && (
-          <p className="text-zinc-500 text-xs mt-2 flex items-center gap-1">
+          <p className="text-pin-border text-xs mt-2 flex items-center gap-1">
             <Calendar size={12} /> Nacido el {profile.birthDate}
           </p>
         )}
@@ -107,8 +111,8 @@ export default function UserProfile() {
             { label: "Siguiendo",  value: profile.followingCount },
           ].map(s => (
             <div key={s.label} className="text-center">
-              <p className="text-white font-bold text-lg">{s.value?.toLocaleString()}</p>
-              <p className="text-zinc-500 text-xs">{s.label}</p>
+              <p className="text-pin-plum font-bold text-lg">{s.value?.toLocaleString()}</p>
+              <p className="text-pin-border text-xs">{s.label}</p>
             </div>
           ))}
         </div>
@@ -119,7 +123,7 @@ export default function UserProfile() {
             {profile.interests.map(tag => (
               <span
                 key={tag}
-                className="text-xs px-3 py-1 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300"
+                className="text-xs px-3 py-1 rounded-full bg-pin-fog border border-pin-sand text-pin-plum"
               >
                 {tag}
               </span>
@@ -131,22 +135,22 @@ export default function UserProfile() {
       {/* Recent posts */}
       {profile.recentPosts?.length > 0 && (
         <div>
-          <div className="flex items-center gap-2 mb-3 border-t border-zinc-800 pt-4">
-            <FileText size={14} className="text-violet-400" />
-            <h2 className="text-white font-semibold text-sm">Posts recientes</h2>
+          <div className="flex items-center gap-2 mb-3 border-t border-pin-fog pt-4">
+            <FileText size={14} className="text-pin-focus" />
+            <h2 className="text-pin-plum font-semibold text-sm">Posts recientes</h2>
           </div>
           <div className="space-y-3">
             {profile.recentPosts.map(p => p && (
               <div
                 key={p.postId}
-                className="bg-zinc-900 border border-zinc-800 rounded-xl p-4 hover:border-zinc-700 transition-all"
+                className="bg-white border border-pin-fog rounded-xl p-4 hover:border-pin-sand transition-all"
               >
                 <div className="flex items-center gap-2 mb-1">
-                  <span className="text-lg">{mediaIcon[p.mediaType] || "📝"}</span>
-                  <span className="text-zinc-500 text-xs">{p.createdAt}</span>
-                  <span className="ml-auto text-xs text-zinc-500">❤️ {p.likesCount?.toLocaleString()}</span>
+                  <span className="text-lg">{mediaIcon[p.mediaType] || "FileText "}</span>
+                  <span className="text-pin-border text-xs">{p.createdAt}</span>
+                  <span className="ml-auto text-xs text-pin-border">Heart  {p.likesCount?.toLocaleString()}</span>
                 </div>
-                <p className="text-zinc-200 text-sm line-clamp-2">{p.content}</p>
+                <p className="text-pin-plum text-sm line-clamp-2">{p.content}</p>
               </div>
             ))}
           </div>

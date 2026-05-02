@@ -16,7 +16,7 @@ const topicColors = {
 };
 
 function topicClass(t) {
-  return topicColors[t] || "bg-zinc-700/40 text-zinc-400";
+  return topicColors[t] || "bg-pin-sand/40 text-pin-olive";
 }
 
 function StarRating({ rating }) {
@@ -26,11 +26,11 @@ function StarRating({ rating }) {
         <Star
           key={i}
           size={11}
-          className={i <= Math.round(rating) ? "text-yellow-400" : "text-zinc-700"}
+          className={i <= Math.round(rating) ? "text-yellow-400" : "text-pin-sand"}
           fill={i <= Math.round(rating) ? "currentColor" : "none"}
         />
       ))}
-      <span className="text-zinc-500 text-xs ml-1">{rating?.toFixed(1)}</span>
+      <span className="text-pin-border text-xs ml-1">{rating?.toFixed(1)}</span>
     </div>
   );
 }
@@ -56,12 +56,12 @@ export default function Groups() {
   const toggleJoin = (id) => setJoined(j => ({ ...j, [id]: !j[id] }));
 
   return (
-    <div className="px-8 py-6 max-w-4xl mx-auto">
+    <div className="px-8 py-6 w-full">
       {/* Header */}
-      <div className="sticky top-0 z-10 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/60 -mx-1 px-1 py-4 mb-6 flex items-center justify-between">
+      <div className="sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-pin-fog/60 -mx-1 px-1 py-4 mb-6 flex items-center justify-between">
         <div>
-          <h1 className="text-white font-bold text-xl">Grupos</h1>
-          <p className="text-zinc-500 text-sm">{groups.length} comunidades disponibles</p>
+          <h1 className="text-pin-plum font-bold text-xl">Grupos</h1>
+          <p className="text-pin-border text-sm">{groups.length} comunidades disponibles</p>
         </div>
       </div>
 
@@ -77,7 +77,7 @@ export default function Groups() {
       {loading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {[...Array(8)].map((_, i) => (
-            <div key={i} className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 animate-pulse h-44" />
+            <div key={i} className="bg-white border border-pin-fog rounded-2xl p-5 animate-pulse h-44" />
           ))}
         </div>
       ) : (
@@ -85,29 +85,29 @@ export default function Groups() {
           {filtered.map(g => (
             <div
               key={g.groupId}
-              className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 hover:border-zinc-700 transition-all flex flex-col gap-3"
+              className="bg-white border border-pin-fog rounded-2xl p-5 hover:border-pin-sand transition-all flex flex-col gap-3"
             >
               {/* Top row */}
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2">
                     {g.isPrivate
-                      ? <Lock size={13} className="text-zinc-500 flex-shrink-0" />
+                      ? <Lock size={13} className="text-pin-border flex-shrink-0" />
                       : <Globe size={13} className="text-emerald-400 flex-shrink-0" />
                     }
-                    <h3 className="text-white font-semibold text-sm truncate">{g.name}</h3>
+                    <h3 className="text-pin-plum font-semibold text-sm truncate">{g.name}</h3>
                   </div>
-                  <p className="text-zinc-500 text-xs mt-1 line-clamp-2">{g.description}</p>
+                  <p className="text-pin-border text-xs mt-1 line-clamp-2">{g.description}</p>
                 </div>
                 <button
                   onClick={() => toggleJoin(g.groupId)}
                   className={`text-xs px-3 py-1.5 rounded-xl font-semibold flex-shrink-0 transition-all ${
                     joined[g.groupId]
-                      ? "bg-zinc-700 text-zinc-300"
-                      : "bg-violet-600 hover:bg-violet-500 text-white"
+                      ? "bg-pin-sand text-pin-plum"
+                      : "bg-pin-red hover:bg-pin-red text-white"
                   }`}
                 >
-                  {joined[g.groupId] ? "Unido ✓" : "Unirse"}
+                  {joined[g.groupId] ? "Unido " : "Unirse"}
                 </button>
               </div>
 
@@ -123,8 +123,8 @@ export default function Groups() {
               )}
 
               {/* Stats + rating */}
-              <div className="flex items-center justify-between border-t border-zinc-800 pt-3">
-                <div className="flex items-center gap-3 text-xs text-zinc-500">
+              <div className="flex items-center justify-between border-t border-pin-fog pt-3">
+                <div className="flex items-center gap-3 text-xs text-pin-border">
                   <span className="flex items-center gap-1">
                     <Users size={12} /> {g.memberCount?.toLocaleString()} miembros
                   </span>
@@ -141,7 +141,7 @@ export default function Groups() {
 
       {!loading && filtered.length === 0 && (
         <div className="text-center py-16">
-          <p className="text-zinc-500 text-sm">No se encontraron grupos para "{search}"</p>
+          <p className="text-pin-border text-sm">No se encontraron grupos para "{search}"</p>
         </div>
       )}
     </div>

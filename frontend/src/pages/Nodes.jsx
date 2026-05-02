@@ -37,7 +37,7 @@ function Tab1() {
     try {
       const props = Object.fromEntries(fields.filter((f) => f.k).map((f) => [f.k, f.v]));
       const res = await createNode([label], props);
-      setMsg(`✓ Nodo ${label} creado (id: ${res.data._id})`);
+      setMsg(`Nodo ${label} creado (id: ${res.data._id})`);
     } catch (e) {
       setMsg("Error: " + (e.response?.data?.error ?? e.message));
     }
@@ -88,7 +88,7 @@ function Tab2() {
     try {
       const props = Object.fromEntries(fields.filter((f) => f.k).map((f) => [f.k, f.v]));
       const res = await createNode(chosen, props);
-      setMsg(`✓ Nodo [${chosen.join(":")}] creado (id: ${res.data._id})`);
+      setMsg(`Nodo [${chosen.join(":")}] creado (id: ${res.data._id})`);
     } catch (e) {
       setMsg("Error: " + (e.response?.data?.error ?? e.message));
     }
@@ -228,7 +228,7 @@ function Tab4() {
     try {
       const props = Object.fromEntries(fields.filter((f) => f.k).map((f) => [f.k, f.v]));
       await updateNodeProps(nodeId, props);
-      setMsg(`✓ Propiedades actualizadas en nodo ${nodeId}`);
+      setMsg(`Propiedades actualizadas en nodo ${nodeId}`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
@@ -238,7 +238,7 @@ function Tab4() {
       const body = { label: bulkLabel, properties };
       if (bulkFilter.prop) { body.filterProp = bulkFilter.prop; body.filterValue = bulkFilter.val; }
       const res = await bulkUpdateNodes(body);
-      setMsg(`✓ ${res.data.actualizados} nodos actualizados`);
+      setMsg(`${res.data.actualizados} nodos actualizados`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
@@ -295,7 +295,7 @@ function Tab5() {
     try {
       const names = propsStr.split(",").map((s) => s.trim()).filter(Boolean);
       await deleteNodeProps(nodeId, names);
-      setMsg(`✓ Props eliminadas de nodo ${nodeId}`);
+      setMsg(`Props eliminadas de nodo ${nodeId}`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
@@ -305,7 +305,7 @@ function Tab5() {
       const body = { label: bulkLabel, propNames };
       if (bulkFilter.prop) { body.filterProp = bulkFilter.prop; body.filterValue = bulkFilter.val; }
       const res = await bulkDeleteNodeProps(body);
-      setMsg(`✓ Props eliminadas de ${res.data.modificados} nodos`);
+      setMsg(`Props eliminadas de ${res.data.modificados} nodos`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
@@ -348,7 +348,7 @@ function Tab6() {
     if (!window.confirm(`¿Eliminar nodo ${nodeId}?`)) return;
     try {
       await deleteNode(nodeId);
-      setMsg(`✓ Nodo ${nodeId} eliminado`);
+      setMsg(`Nodo ${nodeId} eliminado`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
@@ -358,7 +358,7 @@ function Tab6() {
       const body = { label: bulkLabel };
       if (bulkFilter.prop) { body.filterProp = bulkFilter.prop; body.filterValue = bulkFilter.val; }
       const res = await bulkDeleteNodes(body);
-      setMsg(`✓ ${res.data.eliminados} nodos eliminados`);
+      setMsg(`${res.data.eliminados} nodos eliminados`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
@@ -382,7 +382,7 @@ function Tab6() {
           <input className="input w-36" placeholder="valor filtro" value={bulkFilter.val} onChange={(e) => setBulkFilter({ ...bulkFilter, val: e.target.value })} />
           <button className="btn-danger" onClick={submitBulk}>Eliminar Múltiples</button>
         </div>
-        <p className="text-xs text-yellow-400">⚠ Si no ponés filtro, se eliminarán TODOS los nodos de ese label.</p>
+        <p className="text-xs text-yellow-400"> Si no ponés filtro, se eliminarán TODOS los nodos de ese label.</p>
       </div>
       <Msg msg={msg} />
     </div>

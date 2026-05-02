@@ -26,8 +26,8 @@ function Msg({ msg }) {
 
 function Section({ title, children }) {
   return (
-    <div className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 space-y-4">
-      <h3 className="text-white font-semibold text-sm border-b border-zinc-800 pb-3">{title}</h3>
+    <div className="bg-white border border-pin-fog rounded-2xl p-5 space-y-4">
+      <h3 className="text-pin-plum font-semibold text-sm border-b border-pin-fog pb-3">{title}</h3>
       {children}
     </div>
   );
@@ -44,20 +44,20 @@ function CreateNode1Label() {
   const submit = async () => {
     try {
       await createNode([label], JSON.parse(props));
-      setMsg(`✓ Nodo :${label} creado`);
+      setMsg(`Nodo :${label} creado`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
   return (
-    <Section title="📌 Crear nodo con 1 label">
+    <Section title=" Crear nodo con 1 label">
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="text-xs text-zinc-400 block mb-1">Label</label>
+          <label className="text-xs text-pin-olive block mb-1">Label</label>
           <select className="input" value={label} onChange={e => setLabel(e.target.value)}>
             {LABELS.map(l => <option key={l}>{l}</option>)}
           </select>
         </div>
         <div>
-          <label className="text-xs text-zinc-400 block mb-1">Propiedades (JSON)</label>
+          <label className="text-xs text-pin-olive block mb-1">Propiedades (JSON)</label>
           <input className="input" value={props} onChange={e => setProps(e.target.value)} />
         </div>
       </div>
@@ -75,28 +75,28 @@ function CreateNode2Labels() {
   const submit = async () => {
     try {
       await createNode([l1, l2], JSON.parse(props));
-      setMsg(`✓ Nodo :${l1}:${l2} creado`);
+      setMsg(`Nodo :${l1}:${l2} creado`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
   return (
-    <Section title="🏷️ Crear nodo con 2+ labels">
-      <p className="text-zinc-500 text-xs">Los nodos multi-label permiten que un usuario sea también Moderator, Admin o Influencer.</p>
+    <Section title=" Crear nodo con 2+ labels">
+      <p className="text-pin-border text-xs">Los nodos multi-label permiten que un usuario sea también Moderator, Admin o Influencer.</p>
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <label className="text-xs text-zinc-400 block mb-1">Label 1</label>
+          <label className="text-xs text-pin-olive block mb-1">Label 1</label>
           <select className="input" value={l1} onChange={e => setL1(e.target.value)}>
             {LABELS.map(l => <option key={l}>{l}</option>)}
           </select>
         </div>
         <div>
-          <label className="text-xs text-zinc-400 block mb-1">Label 2</label>
+          <label className="text-xs text-pin-olive block mb-1">Label 2</label>
           <select className="input" value={l2} onChange={e => setL2(e.target.value)}>
             {LABELS.map(l => <option key={l}>{l}</option>)}
           </select>
         </div>
       </div>
       <div>
-        <label className="text-xs text-zinc-400 block mb-1">Propiedades (JSON con 5+ props)</label>
+        <label className="text-xs text-pin-olive block mb-1">Propiedades (JSON con 5+ props)</label>
         <textarea className="input h-24 resize-none font-mono text-xs" value={props} onChange={e => setProps(e.target.value)} />
       </div>
       <button className="btn-primary" onClick={submit}>Crear nodo multi-label</button>
@@ -131,21 +131,21 @@ function ReadNodes() {
   };
 
   return (
-    <Section title="🔍 Ver / Filtrar nodos">
+    <Section title=" Ver / Filtrar nodos">
       <div className="grid grid-cols-3 gap-3">
         <div>
-          <label className="text-xs text-zinc-400 block mb-1">Label</label>
+          <label className="text-xs text-pin-olive block mb-1">Label</label>
           <select className="input" value={label} onChange={e => setLabel(e.target.value)}>
             {LABELS.slice(0,5).map(l => <option key={l}>{l}</option>)}
           </select>
         </div>
         <div>
-          <label className="text-xs text-zinc-400 block mb-1">Filtro (ej: username=juan)</label>
+          <label className="text-xs text-pin-olive block mb-1">Filtro (ej: username=juan)</label>
           <input className="input" value={filter} onChange={e => setFilter(e.target.value)} placeholder="prop=valor" />
         </div>
         <div className="flex items-end gap-2">
-          <label className="flex items-center gap-2 text-xs text-zinc-400 mb-2 cursor-pointer">
-            <input type="checkbox" checked={aggr} onChange={e => setAggr(e.target.checked)} className="accent-violet-600" />
+          <label className="flex items-center gap-2 text-xs text-pin-olive mb-2 cursor-pointer">
+            <input type="checkbox" checked={aggr} onChange={e => setAggr(e.target.checked)} className="accent-pin-red" />
             Agregar datos
           </label>
         </div>
@@ -174,49 +174,49 @@ function UpdateNodeProps() {
   const single = async () => {
     try {
       await updateNodeProps(nodeId, JSON.parse(props));
-      setMsg("✓ Propiedades actualizadas en nodo " + nodeId);
+      setMsg("Propiedades actualizadas en nodo " + nodeId);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
   const bulk = async () => {
     try {
       const res = await bulkUpdateNodes({ label: bLabel, filter: bFilter, properties: JSON.parse(bProps) });
-      setMsg(`✓ ${res.data.actualizados} nodo(s) actualizados`);
+      setMsg(`${res.data.actualizados} nodo(s) actualizados`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
   return (
-    <Section title="✏️ Actualizar propiedades de nodos">
+    <Section title=" Actualizar propiedades de nodos">
       <div className="space-y-4">
         <div>
-          <p className="text-xs text-violet-400 font-medium mb-2">Un solo nodo</p>
+          <p className="text-xs text-pin-focus font-medium mb-2">Un solo nodo</p>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">ID interno del nodo</label>
+              <label className="text-xs text-pin-olive block mb-1">ID interno del nodo</label>
               <input className="input" value={nodeId} onChange={e => setNodeId(e.target.value)} placeholder="Ej: 42" />
             </div>
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">Propiedades (JSON)</label>
+              <label className="text-xs text-pin-olive block mb-1">Propiedades (JSON)</label>
               <input className="input" value={props} onChange={e => setProps(e.target.value)} />
             </div>
           </div>
           <button className="btn-primary mt-2" onClick={single}>Actualizar 1 nodo</button>
         </div>
-        <div className="border-t border-zinc-800 pt-4">
+        <div className="border-t border-pin-fog pt-4">
           <p className="text-xs text-cyan-400 font-medium mb-2">Múltiples nodos</p>
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">Label</label>
+              <label className="text-xs text-pin-olive block mb-1">Label</label>
               <select className="input" value={bLabel} onChange={e => setBLabel(e.target.value)}>
                 {LABELS.slice(0,5).map(l => <option key={l}>{l}</option>)}
               </select>
             </div>
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">Filtro (opcional)</label>
+              <label className="text-xs text-pin-olive block mb-1">Filtro (opcional)</label>
               <input className="input" value={bFilter} onChange={e => setBFilter(e.target.value)} placeholder="prop=valor" />
             </div>
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">Nuevas props (JSON)</label>
+              <label className="text-xs text-pin-olive block mb-1">Nuevas props (JSON)</label>
               <input className="input" value={bProps} onChange={e => setBProps(e.target.value)} />
             </div>
           </div>
@@ -239,49 +239,49 @@ function DeleteNodeProps() {
   const single = async () => {
     try {
       await deleteNodeProps(nodeId, props.split(",").map(s => s.trim()));
-      setMsg("✓ Propiedad(es) eliminadas del nodo " + nodeId);
+      setMsg("Propiedad(es) eliminadas del nodo " + nodeId);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
   const bulk = async () => {
     try {
       const res = await bulkDeleteNodeProps({ label: bLabel, filter: bFilter, propNames: bProps.split(",").map(s => s.trim()) });
-      setMsg(`✓ Props eliminadas de ${res.data.actualizados} nodo(s)`);
+      setMsg(`Props eliminadas de ${res.data.actualizados} nodo(s)`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
   return (
-    <Section title="🗑️ Eliminar propiedades de nodos">
+    <Section title=" Eliminar propiedades de nodos">
       <div className="space-y-4">
         <div>
-          <p className="text-xs text-violet-400 font-medium mb-2">Un solo nodo</p>
+          <p className="text-xs text-pin-focus font-medium mb-2">Un solo nodo</p>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">ID del nodo</label>
+              <label className="text-xs text-pin-olive block mb-1">ID del nodo</label>
               <input className="input" value={nodeId} onChange={e => setNodeId(e.target.value)} placeholder="Ej: 42" />
             </div>
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">Props a eliminar (separadas por coma)</label>
+              <label className="text-xs text-pin-olive block mb-1">Props a eliminar (separadas por coma)</label>
               <input className="input" value={props} onChange={e => setProps(e.target.value)} placeholder="bio,email" />
             </div>
           </div>
           <button className="btn-danger mt-2" onClick={single}>Eliminar props de 1 nodo</button>
         </div>
-        <div className="border-t border-zinc-800 pt-4">
+        <div className="border-t border-pin-fog pt-4">
           <p className="text-xs text-red-400 font-medium mb-2">Múltiples nodos</p>
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">Label</label>
+              <label className="text-xs text-pin-olive block mb-1">Label</label>
               <select className="input" value={bLabel} onChange={e => setBLabel(e.target.value)}>
                 {LABELS.slice(0,5).map(l => <option key={l}>{l}</option>)}
               </select>
             </div>
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">Filtro (opcional)</label>
+              <label className="text-xs text-pin-olive block mb-1">Filtro (opcional)</label>
               <input className="input" value={bFilter} onChange={e => setBFilter(e.target.value)} placeholder="prop=valor" />
             </div>
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">Props a eliminar</label>
+              <label className="text-xs text-pin-olive block mb-1">Props a eliminar</label>
               <input className="input" value={bProps} onChange={e => setBProps(e.target.value)} placeholder="bio" />
             </div>
           </div>
@@ -302,38 +302,38 @@ function DeleteNodes() {
   const single = async () => {
     try {
       await deleteNode(nodeId);
-      setMsg("✓ Nodo " + nodeId + " eliminado");
+      setMsg("Nodo " + nodeId + " eliminado");
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
   const bulk = async () => {
     try {
       const res = await bulkDeleteNodes({ label: bLabel, filter: bFilter });
-      setMsg(`✓ ${res.data.eliminados} nodo(s) eliminados`);
+      setMsg(`${res.data.eliminados} nodo(s) eliminados`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
   return (
-    <Section title="❌ Eliminar nodos">
+    <Section title=" Eliminar nodos">
       <div className="space-y-4">
         <div>
-          <p className="text-xs text-violet-400 font-medium mb-2">Un solo nodo</p>
+          <p className="text-xs text-pin-focus font-medium mb-2">Un solo nodo</p>
           <div className="flex gap-3">
             <input className="input" value={nodeId} onChange={e => setNodeId(e.target.value)} placeholder="ID interno del nodo" />
             <button className="btn-danger" onClick={single}>Eliminar 1</button>
           </div>
         </div>
-        <div className="border-t border-zinc-800 pt-4">
+        <div className="border-t border-pin-fog pt-4">
           <p className="text-xs text-red-400 font-medium mb-2">Múltiples nodos</p>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">Label</label>
+              <label className="text-xs text-pin-olive block mb-1">Label</label>
               <select className="input" value={bLabel} onChange={e => setBLabel(e.target.value)}>
                 {LABELS.slice(0,5).map(l => <option key={l}>{l}</option>)}
               </select>
             </div>
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">Filtro (ej: isPublic=false)</label>
+              <label className="text-xs text-pin-olive block mb-1">Filtro (ej: isPublic=false)</label>
               <input className="input" value={bFilter} onChange={e => setBFilter(e.target.value)} />
             </div>
           </div>
@@ -359,30 +359,30 @@ function CreateRel() {
   const submit = async () => {
     try {
       await createRelationship({ fromId: Number(fromId), toId: Number(toId), type, properties: JSON.parse(props) });
-      setMsg(`✓ Relación :${type} creada`);
+      setMsg(`Relación :${type} creada`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
   return (
-    <Section title="🔗 Crear relación con propiedades">
+    <Section title=" Crear relación con propiedades">
       <div className="grid grid-cols-3 gap-3">
         <div>
-          <label className="text-xs text-zinc-400 block mb-1">Tipo de relación</label>
+          <label className="text-xs text-pin-olive block mb-1">Tipo de relación</label>
           <select className="input" value={type} onChange={e => setType(e.target.value)}>
             {REL_TYPES.map(r => <option key={r}>{r}</option>)}
           </select>
         </div>
         <div>
-          <label className="text-xs text-zinc-400 block mb-1">ID nodo origen</label>
+          <label className="text-xs text-pin-olive block mb-1">ID nodo origen</label>
           <input className="input" value={fromId} onChange={e => setFromId(e.target.value)} placeholder="Ej: 5" />
         </div>
         <div>
-          <label className="text-xs text-zinc-400 block mb-1">ID nodo destino</label>
+          <label className="text-xs text-pin-olive block mb-1">ID nodo destino</label>
           <input className="input" value={toId} onChange={e => setToId(e.target.value)} placeholder="Ej: 12" />
         </div>
       </div>
       <div>
-        <label className="text-xs text-zinc-400 block mb-1">Propiedades (JSON — mínimo 3)</label>
+        <label className="text-xs text-pin-olive block mb-1">Propiedades (JSON — mínimo 3)</label>
         <textarea className="input h-16 resize-none font-mono text-xs" value={props} onChange={e => setProps(e.target.value)} />
       </div>
       <button className="btn-primary" onClick={submit}>Crear relación</button>
@@ -404,7 +404,7 @@ function ReadRels() {
   };
 
   return (
-    <Section title="🔍 Ver relaciones">
+    <Section title=" Ver relaciones">
       <div className="flex gap-3">
         <select className="input" value={type} onChange={e => setType(e.target.value)}>
           {REL_TYPES.map(r => <option key={r}>{r}</option>)}
@@ -431,37 +431,37 @@ function ManageRelProps() {
   const updateSingle = async () => {
     try {
       await updateRelProps(relId, JSON.parse(props));
-      setMsg("✓ Propiedades de relación " + relId + " actualizadas");
+      setMsg("Propiedades de relación " + relId + " actualizadas");
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
   const updateBulk = async () => {
     try {
       const res = await bulkUpdateRelProps({ type: bType, properties: JSON.parse(bProps) });
-      setMsg(`✓ ${res.data.actualizados} relaciones actualizadas`);
+      setMsg(`${res.data.actualizados} relaciones actualizadas`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
   const deleteSingle = async () => {
     try {
       await deleteRelProps(dRelId, dProps.split(",").map(s => s.trim()));
-      setMsg("✓ Props eliminadas de relación " + dRelId);
+      setMsg("Props eliminadas de relación " + dRelId);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
   const deleteBulk = async () => {
     try {
       const res = await bulkDeleteRelProps({ type: bdType, propNames: bdProps.split(",").map(s => s.trim()) });
-      setMsg(`✓ Props eliminadas de ${res.data.actualizados} relaciones`);
+      setMsg(`Props eliminadas de ${res.data.actualizados} relaciones`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
   return (
-    <Section title="⚙️ Gestión de propiedades de relaciones">
+    <Section title=" Gestión de propiedades de relaciones">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {/* Update single */}
         <div className="space-y-2">
-          <p className="text-xs text-violet-400 font-medium">Actualizar 1 relación</p>
+          <p className="text-xs text-pin-focus font-medium">Actualizar 1 relación</p>
           <input className="input" placeholder="ID relación" value={relId} onChange={e => setRelId(e.target.value)} />
           <input className="input" placeholder='{"prop":"valor"}' value={props} onChange={e => setProps(e.target.value)} />
           <button className="btn-primary w-full text-xs" onClick={updateSingle}>Actualizar</button>
@@ -506,38 +506,38 @@ function DeleteRels() {
   const single = async () => {
     try {
       await deleteRelationship(relId);
-      setMsg("✓ Relación " + relId + " eliminada");
+      setMsg("Relación " + relId + " eliminada");
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
   const bulk = async () => {
     try {
       const res = await bulkDeleteRelationships({ type: bType, filter: bFilter });
-      setMsg(`✓ ${res.data.eliminados} relaciones eliminadas`);
+      setMsg(`${res.data.eliminados} relaciones eliminadas`);
     } catch (e) { setMsg("Error: " + (e.response?.data?.error ?? e.message)); }
   };
 
   return (
-    <Section title="❌ Eliminar relaciones">
+    <Section title=" Eliminar relaciones">
       <div className="space-y-4">
         <div>
-          <p className="text-xs text-violet-400 font-medium mb-2">Una relación</p>
+          <p className="text-xs text-pin-focus font-medium mb-2">Una relación</p>
           <div className="flex gap-3">
             <input className="input" value={relId} onChange={e => setRelId(e.target.value)} placeholder="ID interno de la relación" />
             <button className="btn-danger" onClick={single}>Eliminar 1</button>
           </div>
         </div>
-        <div className="border-t border-zinc-800 pt-4">
+        <div className="border-t border-pin-fog pt-4">
           <p className="text-xs text-red-400 font-medium mb-2">Múltiples relaciones</p>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">Tipo</label>
+              <label className="text-xs text-pin-olive block mb-1">Tipo</label>
               <select className="input" value={bType} onChange={e => setBType(e.target.value)}>
                 {REL_TYPES.map(r => <option key={r}>{r}</option>)}
               </select>
             </div>
             <div>
-              <label className="text-xs text-zinc-400 block mb-1">Filtro (opcional)</label>
+              <label className="text-xs text-pin-olive block mb-1">Filtro (opcional)</label>
               <input className="input" value={bFilter} onChange={e => setBFilter(e.target.value)} placeholder="prop=valor" />
             </div>
           </div>
@@ -559,14 +559,14 @@ export default function AdminPanel() {
   const [tab, setTab] = useState(0);
 
   return (
-    <div className="px-8 py-6 max-w-4xl mx-auto">
-      <div className="sticky top-0 z-10 bg-zinc-950/80 backdrop-blur-md border-b border-zinc-800/60 -mx-1 px-1 py-4 mb-6">
-        <h1 className="text-white font-bold text-xl">Panel de Administración</h1>
-        <p className="text-zinc-500 text-sm">Operaciones CRUD completas sobre Neo4j</p>
+    <div className="px-8 py-6 w-full">
+      <div className="sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-pin-fog/60 -mx-1 px-1 py-4 mb-6">
+        <h1 className="text-pin-plum font-bold text-xl">Panel de Administración</h1>
+        <p className="text-pin-border text-sm">Operaciones CRUD completas sobre Neo4j</p>
       </div>
 
       {/* Tabs */}
-      <div className="flex border-b border-zinc-800 mb-6">
+      <div className="flex border-b border-pin-fog mb-6">
         {TABS.map((t, i) => (
           <button key={t} onClick={() => setTab(i)} className={i === tab ? "tab-active" : "tab-inactive"}>
             {t}

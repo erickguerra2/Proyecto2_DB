@@ -17,15 +17,15 @@ export default function Sidebar() {
   const { pathname } = useLocation();
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-64 bg-zinc-900 border-r border-zinc-800 flex flex-col z-20">
+    <aside className="fixed left-0 top-0 h-full w-64 bg-white border-r border-pin-border/30 flex flex-col z-20">
       {/* Logo */}
-      <div className="flex items-center gap-3 px-5 py-6 border-b border-zinc-800">
-        <div className="w-9 h-9 bg-gradient-to-br from-violet-600 to-cyan-500 rounded-xl flex items-center justify-center shadow-lg">
-          <Sparkles size={18} className="text-white" />
+      <div className="flex items-center gap-3 px-5 py-6">
+        <div className="w-10 h-10 bg-pin-red rounded-full flex items-center justify-center shadow-sm">
+          <Sparkles size={20} className="text-white" />
         </div>
         <div>
-          <p className="text-white font-bold text-base leading-tight">GraphSocial</p>
-          <p className="text-zinc-500 text-xs">Neo4j Network</p>
+          <p className="text-pin-plum font-bold text-lg leading-tight tracking-tight">GraphSocial</p>
+          <p className="text-pin-olive text-xs">Neo4j Network</p>
         </div>
       </div>
 
@@ -37,13 +37,13 @@ export default function Sidebar() {
             <Link
               key={path}
               to={path}
-              className={`flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-sm font-medium ${
+              className={`flex items-center gap-3 px-4 py-3 text-sm font-semibold transition-all rounded-pin ${
                 active
-                  ? "bg-violet-600 text-white shadow-lg shadow-violet-900/40"
-                  : "text-zinc-400 hover:bg-zinc-800 hover:text-white"
+                  ? "bg-pin-plum text-white"
+                  : "text-pin-plum hover:bg-pin-sand"
               }`}
             >
-              <Icon size={18} />
+              <Icon size={20} strokeWidth={active ? 2.5 : 2} />
               {label}
             </Link>
           );
@@ -51,15 +51,15 @@ export default function Sidebar() {
       </nav>
 
       {/* Footer */}
-      <div className="px-4 py-4 border-t border-zinc-800">
-        <div className="flex items-center gap-3 px-2 py-2 rounded-xl hover:bg-zinc-800 transition-all cursor-pointer">
-          <div className="w-8 h-8 rounded-full bg-gradient-to-br from-violet-500 to-cyan-400 flex items-center justify-center text-white text-xs font-bold">
+      <div className="px-4 py-4">
+        <div className="flex items-center gap-3 px-2 py-2 rounded-pin hover:bg-pin-sand transition-all cursor-pointer border border-transparent hover:border-pin-border/20">
+          <div className="w-10 h-10 rounded-full bg-pin-light flex items-center justify-center text-pin-plum text-sm font-bold">
             GS
           </div>
           <div className="min-w-0">
-            <p className="text-zinc-200 text-sm font-medium truncate">AuraDB</p>
-            <p className="text-zinc-500 text-xs flex items-center gap-1">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
+            <p className="text-pin-plum text-sm font-bold truncate">AuraDB</p>
+            <p className="text-pin-olive text-xs flex items-center gap-1 font-medium">
+              <span className="w-2 h-2 rounded-full bg-pin-green inline-block" />
               Conectado
             </p>
           </div>

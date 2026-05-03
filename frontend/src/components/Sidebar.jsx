@@ -1,13 +1,16 @@
 import { Link, useLocation } from "react-router-dom";
 import {
-  Home, Compass, Users, Search, Zap, Settings, Upload, Sparkles
+  Home, Compass, Users, Search, Zap, Settings, Upload, Sparkles, LayoutDashboard, CircleDot, GitBranch
 } from "lucide-react";
 
 const navItems = [
-  { path: "/",        icon: Home,     label: "Inicio"       },
-  { path: "/explore", icon: Compass,  label: "Explorar"     },
+  { path: "/",          icon: Home,            label: "Inicio"       },
+  { path: "/dashboard", icon: LayoutDashboard, label: "Dashboard"    },
+  { path: "/explore",   icon: Compass,         label: "Explorar"     },
   { path: "/groups",  icon: Users,    label: "Grupos"       },
   { path: "/queries", icon: Search,   label: "Consultas"    },
+  { path: "/nodes",   icon: CircleDot, label: "Nodos"        },
+  { path: "/relationships", icon: GitBranch, label: "Relaciones" },
   { path: "/datasci", icon: Zap,      label: "Data Science" },
   { path: "/admin",   icon: Settings, label: "Admin CRUD"   },
   { path: "/csv",     icon: Upload,   label: "Cargar CSV"   },

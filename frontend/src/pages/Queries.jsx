@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Table from "../components/Table";
 import { getQueryList, runQuery } from "../api/client";
-import { PlayCircle, User } from "lucide-react";
+import { PlayCircle, User, ChevronDown, ChevronUp, Code } from "lucide-react";
 
 export default function Queries() {
   const [queries,  setQueries]  = useState([]);
@@ -10,6 +10,7 @@ export default function Queries() {
   const [result,   setResult]   = useState(null);
   const [loading,  setLoading]  = useState(false);
   const [msg,      setMsg]      = useState("");
+  const [showCode, setShowCode] = useState(false);
 
   useEffect(() => {
     getQueryList().then(r => {
@@ -18,7 +19,7 @@ export default function Queries() {
     });
   }, []);
 
-  const select = (q) => { setSelected(q); setParams({}); setResult(null); setMsg(""); };
+  const select = (q) => { setSelected(q); setParams({}); setResult(null); setMsg(""); setShowCode(false); };
 
   const execute = async () => {
     setLoading(true); setMsg("");
@@ -69,6 +70,25 @@ export default function Queries() {
                 </p>
                 <p className="text-sm text-pin-olive mt-3 font-medium bg-pin-fog/50 px-3 py-2 rounded-pin border border-pin-fog">{selected.descripcion}</p>
               </div>
+
+              {/* Cypher code toggle */}
+              {selected.cypher && (
+                <div>
+                  <button
+                    onClick={() => setShowCode(v => !v)}
+                    className="flex items-center gap-2 text-xs text-pin-focus font-semibold hover:text-pin-plum transition-colors"
+                  >
+                    <Code size={13} />
+                    {showCode ? "Ocultar Cypher" : "Ver Cypher"}
+                    {showCode ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+                  </button>
+                  {showCode && (
+                    <pre className="mt-2 bg-pin-plum text-emerald-300 text-xs font-mono rounded-pin p-4 overflow-x-auto whitespace-pre leading-relaxed">
+                      {selected.cypher}
+                    </pre>
+                  )}
+                </div>
+              )}
 
               {selected.paramFields?.map(pf => (
                 <div key={pf.key}>

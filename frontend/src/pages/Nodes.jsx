@@ -11,11 +11,19 @@ const ALL_LABELS = ["User", "Post", "Comment", "Hashtag", "Group", "Moderator", 
 const BASE_LABELS = ["User", "Post", "Comment", "Hashtag", "Group"];
 const TABS = ["Crear (1 Label)", "Crear (2+ Labels)", "Ver / Filtrar", "Actualizar Props", "Eliminar Props", "Eliminar Nodos"];
 
+const LABEL_DEFAULTS = {
+  User:    [{ k:"username",v:"" },{ k:"email",v:"" },{ k:"bio",v:"" },{ k:"followersCount",v:"0" },{ k:"isVerified",v:"false" }],
+  Post:    [{ k:"content",v:"" },{ k:"mediaUrl",v:"" },{ k:"likesCount",v:"0" },{ k:"commentsCount",v:"0" },{ k:"createdAt",v:"" }],
+  Comment: [{ k:"text",v:"" },{ k:"likesCount",v:"0" },{ k:"createdAt",v:"" },{ k:"isEdited",v:"false" },{ k:"depth",v:"0" }],
+  Hashtag: [{ k:"name",v:"" },{ k:"postsCount",v:"0" },{ k:"followersCount",v:"0" },{ k:"trending",v:"false" },{ k:"category",v:"" }],
+  Group:   [{ k:"name",v:"" },{ k:"description",v:"" },{ k:"membersCount",v:"0" },{ k:"isPrivate",v:"false" },{ k:"createdAt",v:"" }],
+};
+
 function Msg({ msg }) {
   if (!msg) return null;
   const ok = !msg.startsWith("Error");
   return (
-    <div className={`mt-3 px-3 py-2 rounded-lg text-sm ${ok ? "bg-green-900/50 text-green-300" : "bg-red-900/50 text-red-300"}`}>
+    <div className={`mt-3 px-3 py-2 rounded-lg text-sm ${ok ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"}`}>
       {msg}
     </div>
   );
@@ -45,15 +53,15 @@ function Tab1() {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-gray-400">Crea un nodo con <span className="text-sky-400 font-semibold">exactamente 1 label</span> y al menos 5 propiedades.</p>
+      <p className="text-sm text-pin-olive">Crea un nodo con <span className="text-pin-focus font-semibold">exactamente 1 label</span> y al menos 5 propiedades.</p>
       <div>
-        <label className="block text-xs text-gray-400 mb-1">Label</label>
-        <select className="select w-48" value={label} onChange={(e) => setLabel(e.target.value)}>
+        <label className="block text-xs text-pin-olive mb-1">Label</label>
+        <select className="select w-48" value={label} onChange={(e) => { setLabel(e.target.value); setFields(LABEL_DEFAULTS[e.target.value] ?? []); }}>
           {BASE_LABELS.map((l) => <option key={l}>{l}</option>)}
         </select>
       </div>
       <div className="space-y-2">
-        <p className="text-xs text-gray-400">Propiedades (mínimo 5)</p>
+        <p className="text-xs text-pin-olive">Propiedades (mínimo 5)</p>
         {fields.map((f, i) => (
           <div key={i} className="flex gap-2">
             <input className="input w-40" placeholder="clave" value={f.k} onChange={(e) => setField(i, "k", e.target.value)} />
@@ -96,23 +104,25 @@ function Tab2() {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-gray-400">Crea un nodo con <span className="text-sky-400 font-semibold">2 o más labels</span> (ej. User:Moderator).</p>
+      <p className="text-sm text-pin-olive">Crea un nodo con <span className="text-pin-focus font-semibold">2 o más labels</span> (ej. User:Moderator).</p>
       <div>
-        <p className="text-xs text-gray-400 mb-2">Selecciona labels (mínimo 2)</p>
+        <p className="text-xs text-pin-olive mb-2">Selecciona labels (mínimo 2)</p>
         <div className="flex flex-wrap gap-2">
           {ALL_LABELS.map((l) => (
-            <label key={l} className="flex items-center gap-1 cursor-pointer">
-              <input type="checkbox" checked={!!selectedLabels[l]} onChange={() => toggleLabel(l)} className="accent-sky-500" />
-              <span className="text-sm">{l}</span>
+            <label key={l} className={`flex items-center gap-1.5 cursor-pointer px-2.5 py-1 rounded-full border text-xs font-medium transition-colors ${
+              selectedLabels[l] ? "bg-pin-plum text-white border-pin-plum" : "bg-white text-pin-plum border-pin-border hover:border-pin-focus"
+            }`}>
+              <input type="checkbox" checked={!!selectedLabels[l]} onChange={() => toggleLabel(l)} className="sr-only" />
+              {l}
             </label>
           ))}
         </div>
         {chosen.length >= 2 && (
-          <p className="mt-2 text-xs text-sky-400">Labels seleccionadas: <strong>{chosen.join(" : ")}</strong></p>
+          <p className="mt-2 text-xs text-pin-focus">Labels seleccionadas: <strong>{chosen.join(" : ")}</strong></p>
         )}
       </div>
       <div className="space-y-2">
-        <p className="text-xs text-gray-400">Propiedades</p>
+        <p className="text-xs text-pin-olive">Propiedades</p>
         {fields.map((f, i) => (
           <div key={i} className="flex gap-2">
             <input className="input w-40" placeholder="clave" value={f.k} onChange={(e) => setField(i, "k", e.target.value)} />
@@ -167,7 +177,7 @@ function Tab3() {
     <div className="space-y-5">
       {/* Consultar 1 nodo */}
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Consultar 1 nodo por ID interno</p>
+        <p className="text-sm font-semibold text-pin-plum">Consultar 1 nodo por ID interno</p>
         <div className="flex gap-2">
           <input className="input w-40" placeholder="ID neo4j (ej. 42)" value={singleId} onChange={(e) => setSingleId(e.target.value)} />
           <button className="btn-primary" onClick={fetchOne}>Buscar</button>
@@ -176,7 +186,7 @@ function Tab3() {
 
       {/* Consultar muchos nodos */}
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Consultar muchos nodos (filtrado)</p>
+        <p className="text-sm font-semibold text-pin-plum">Consultar muchos nodos (filtrado)</p>
         <div className="flex flex-wrap gap-2">
           <select className="select w-36" value={label} onChange={(e) => setLabel(e.target.value)}>
             {BASE_LABELS.map((l) => <option key={l}>{l}</option>)}
@@ -189,7 +199,7 @@ function Tab3() {
 
       {/* Consultas agregadas */}
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Consulta agregada</p>
+        <p className="text-sm font-semibold text-pin-plum">Consulta agregada</p>
         <div className="flex flex-wrap gap-2">
           <select className="select w-36" value={label} onChange={(e) => setLabel(e.target.value)}>
             {BASE_LABELS.map((l) => <option key={l}>{l}</option>)}
@@ -246,7 +256,7 @@ function Tab4() {
     <div className="space-y-5">
       {/* Single */}
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Agregar / actualizar props en 1 nodo</p>
+        <p className="text-sm font-semibold text-pin-plum">Agregar / actualizar props en 1 nodo</p>
         <input className="input w-40" placeholder="ID del nodo" value={nodeId} onChange={(e) => setNodeId(e.target.value)} />
         {fields.map((f, i) => (
           <div key={i} className="flex gap-2">
@@ -260,7 +270,7 @@ function Tab4() {
 
       {/* Bulk */}
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Agregar / actualizar props en múltiples nodos</p>
+        <p className="text-sm font-semibold text-pin-plum">Agregar / actualizar props en múltiples nodos</p>
         <div className="flex gap-2 flex-wrap">
           <select className="select w-36" value={bulkLabel} onChange={(e) => setBulkLabel(e.target.value)}>
             {BASE_LABELS.map((l) => <option key={l}>{l}</option>)}
@@ -312,7 +322,7 @@ function Tab5() {
   return (
     <div className="space-y-5">
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Eliminar props de 1 nodo</p>
+        <p className="text-sm font-semibold text-pin-plum">Eliminar props de 1 nodo</p>
         <div className="flex gap-2">
           <input className="input w-36" placeholder="ID del nodo" value={nodeId} onChange={(e) => setNodeId(e.target.value)} />
           <input className="input flex-1" placeholder="props a eliminar (ej. bio,email)" value={propsStr} onChange={(e) => setPropsStr(e.target.value)} />
@@ -321,7 +331,7 @@ function Tab5() {
       </div>
 
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Eliminar props de múltiples nodos</p>
+        <p className="text-sm font-semibold text-pin-plum">Eliminar props de múltiples nodos</p>
         <div className="flex gap-2 flex-wrap">
           <select className="select w-36" value={bulkLabel} onChange={(e) => setBulkLabel(e.target.value)}>
             {BASE_LABELS.map((l) => <option key={l}>{l}</option>)}
@@ -365,7 +375,7 @@ function Tab6() {
   return (
     <div className="space-y-5">
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Eliminar 1 nodo</p>
+        <p className="text-sm font-semibold text-pin-plum">Eliminar 1 nodo</p>
         <div className="flex gap-2">
           <input className="input w-40" placeholder="ID del nodo" value={nodeId} onChange={(e) => setNodeId(e.target.value)} />
           <button className="btn-danger" onClick={submitSingle}>Eliminar</button>
@@ -373,7 +383,7 @@ function Tab6() {
       </div>
 
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Eliminar múltiples nodos</p>
+        <p className="text-sm font-semibold text-pin-plum">Eliminar múltiples nodos</p>
         <div className="flex gap-2 flex-wrap">
           <select className="select w-36" value={bulkLabel} onChange={(e) => setBulkLabel(e.target.value)}>
             {BASE_LABELS.map((l) => <option key={l}>{l}</option>)}
@@ -382,7 +392,7 @@ function Tab6() {
           <input className="input w-36" placeholder="valor filtro" value={bulkFilter.val} onChange={(e) => setBulkFilter({ ...bulkFilter, val: e.target.value })} />
           <button className="btn-danger" onClick={submitBulk}>Eliminar Múltiples</button>
         </div>
-        <p className="text-xs text-yellow-400"> Si no ponés filtro, se eliminarán TODOS los nodos de ese label.</p>
+        <p className="text-xs text-amber-600 font-medium"> Si no ponés filtro, se eliminarán TODOS los nodos de ese label.</p>
       </div>
       <Msg msg={msg} />
     </div>
@@ -396,9 +406,12 @@ export default function Nodes() {
   const TabComp = tabComponents[tab];
 
   return (
-    <div className="space-y-4">
-      <h1>Gestión de Nodos</h1>
-      <div className="flex gap-1 border-b border-gray-800 overflow-x-auto">
+    <div className="px-8 py-6 w-full space-y-4">
+      <div className="sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-pin-fog/60 -mx-1 px-1 py-4 mb-2">
+        <h1 className="text-pin-plum font-bold text-xl">Gestión de Nodos</h1>
+        <p className="text-pin-border text-sm">Crea, consulta, actualiza y elimina nodos del grafo</p>
+      </div>
+      <div className="flex gap-1 border-b border-pin-fog overflow-x-auto">
         {TABS.map((t, i) => (
           <button key={i} onClick={() => setTab(i)} className={tab === i ? "tab-active" : "tab-inactive"}>
             {t}

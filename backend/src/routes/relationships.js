@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { runQuery } = require("../db");
+const { runQuery, toInt } = require("../db");
 
 const VALID_TYPES = new Set([
   "FOLLOWS", "POSTED", "LIKED_POST", "COMMENTED_ON", "REPLIED_TO",
@@ -17,7 +17,7 @@ router.post("/", async (req, res) => {
       `MATCH (a), (b) WHERE id(a) = $fromId AND id(b) = $toId
        CREATE (a)-[r:\`${type}\` $props]->(b)
        RETURN r, id(a) AS fromId, id(b) AS toId`,
-      { fromId: parseInt(fromId), toId: parseInt(toId), props: properties }
+      { fromId: toInt(fromId), toId: toInt(toId), props: properties }
     );
     res.status(201).json(rows[0]);
   } catch (e) {
@@ -29,7 +29,7 @@ router.post("/", async (req, res) => {
 router.get("/", async (req, res) => {
   try {
     const { type, limit = 50 } = req.query;
-    let cypher, params = { lim: parseInt(limit) };
+    let cypher, params = { lim: toInt(limit) };
     if (type && VALID_TYPES.has(type)) {
       cypher = `MATCH (a)-[r:\`${type}\`]->(b) RETURN r, a.username AS from, b.username AS to, labels(a) AS fromLabels, labels(b) AS toLabels LIMIT $lim`;
     } else {
@@ -60,7 +60,7 @@ router.patch("/bulk/properties", async (req, res) => {
 // PATCH /api/relationships/:id/properties — actualizar props en 1 relación
 router.patch("/:id/properties", async (req, res) => {
   try {
-    const id = parseInt(req.params.id);
+    const id = toInt(req.params.id);
     const { properties } = req.body;
     const rows = await runQuery(
       `MATCH ()-[r]->() WHERE id(r) = $id SET r += $props RETURN r`,
@@ -98,7 +98,7 @@ router.delete("/bulk", async (req, res) => {
       `MATCH ()-[r:\`${type}\`]->()
        WITH r LIMIT $lim
        DELETE r RETURN count(*) AS eliminados`,
-      { lim: parseInt(limit) }
+      { lim: toInt(limit) }
     );
     res.json(rows[0]);
   } catch (e) {
@@ -109,7 +109,7 @@ router.delete("/bulk", async (req, res) => {
 // DELETE /api/relationships/:id/properties — eliminar props de 1 relación
 router.delete("/:id/properties", async (req, res) => {
   try {
-    const id = parseInt(req.params.id);
+    const id = toInt(req.params.id);
     const { propNames } = req.body;
     if (!Array.isArray(propNames) || propNames.length === 0) return res.status(400).json({ error: "propNames requerido" });
     const removes = propNames.map((p) => `r.\`${p}\``).join(", ");
@@ -127,7 +127,7 @@ router.delete("/:id/properties", async (req, res) => {
 // DELETE /api/relationships/:id — eliminar 1 relación
 router.delete("/:id", async (req, res) => {
   try {
-    const id = parseInt(req.params.id);
+    const id = toInt(req.params.id);
     await runQuery(`MATCH ()-[r]->() WHERE id(r) = $id DELETE r`, { id });
     res.json({ eliminada: true });
   } catch (e) {

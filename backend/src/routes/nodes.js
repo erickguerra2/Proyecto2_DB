@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-const { runQuery } = require("../db");
+const { runQuery, toInt } = require("../db");
 
 const VALID_LABELS = new Set([
   "User", "Post", "Comment", "Hashtag", "Group",
@@ -54,7 +54,7 @@ router.get("/", async (req, res) => {
     }
 
     let cypher = `MATCH (n:\`${label}\`)`;
-    const params = { lim: parseInt(limit) };
+    const params = { lim: toInt(limit) };
 
     if (search && prop) {
       cypher += ` WHERE toLower(toString(n.\`${prop}\`)) CONTAINS toLower($search)`;
@@ -75,7 +75,7 @@ router.get("/", async (req, res) => {
 // GET /api/nodes/:id — un solo nodo por ID interno
 router.get("/:id", async (req, res) => {
   try {
-    const id = parseInt(req.params.id);
+    const id = toInt(req.params.id);
     const rows = await runQuery(`MATCH (n) WHERE id(n) = $id RETURN n`, { id });
     if (!rows.length) return res.status(404).json({ error: "No encontrado" });
     res.json(rows[0].n);
@@ -106,7 +106,7 @@ router.patch("/bulk/properties", async (req, res) => {
 // PATCH /api/nodes/:id/properties — agregar/actualizar props en 1 nodo
 router.patch("/:id/properties", async (req, res) => {
   try {
-    const id = parseInt(req.params.id);
+    const id = toInt(req.params.id);
     const { properties } = req.body;
     const rows = await runQuery(
       `MATCH (n) WHERE id(n) = $id SET n += $props RETURN n`,

@@ -56,4 +56,6 @@ function serializeProps(props) {
   return out;
 }
 
-module.exports = { runQuery, driver };
+function toInt(v) { return neo4j.int(parseInt(v) || 0); }
+
+module.exports = { runQuery, driver, toInt };

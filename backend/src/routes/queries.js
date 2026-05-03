@@ -97,6 +97,7 @@ router.get("/", (_, res) => {
     nombre: q.nombre,
     autor: q.autor,
     descripcion: q.descripcion,
+    cypher: q.cypher.trim(),
     paramFields: q.paramFields || [],
   }));
   res.json(list);

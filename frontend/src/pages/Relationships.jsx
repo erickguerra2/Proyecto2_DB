@@ -17,7 +17,7 @@ function Msg({ msg }) {
   if (!msg) return null;
   const ok = !msg.startsWith("Error");
   return (
-    <div className={`mt-3 px-3 py-2 rounded-lg text-sm ${ok ? "bg-green-900/50 text-green-300" : "bg-red-900/50 text-red-300"}`}>
+    <div className={`mt-3 px-3 py-2 rounded-lg text-sm ${ok ? "bg-green-50 text-green-700 border border-green-200" : "bg-red-50 text-red-700 border border-red-200"}`}>
       {msg}
     </div>
   );
@@ -45,14 +45,14 @@ function Tab1() {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-gray-400">Crea una relación entre 2 nodos existentes con tipo y mínimo 3 propiedades.</p>
+      <p className="text-sm text-pin-olive">Crea una relación entre 2 nodos existentes con tipo y mínimo 3 propiedades.</p>
       <div className="flex gap-3 flex-wrap">
         <div>
-          <label className="text-xs text-gray-400">ID Nodo Origen</label>
+          <label className="text-xs text-pin-olive">ID Nodo Origen</label>
           <input className="input w-36 mt-1" placeholder="ej. 0" value={fromId} onChange={(e) => setFromId(e.target.value)} />
         </div>
         <div>
-          <label className="text-xs text-gray-400">Tipo de Relación</label>
+          <label className="text-xs text-pin-olive">Tipo de Relación</label>
           <select className="select w-44 mt-1" value={type} onChange={(e) => {
             setType(e.target.value);
             const defaults = {
@@ -67,12 +67,12 @@ function Tab1() {
           </select>
         </div>
         <div>
-          <label className="text-xs text-gray-400">ID Nodo Destino</label>
+          <label className="text-xs text-pin-olive">ID Nodo Destino</label>
           <input className="input w-36 mt-1" placeholder="ej. 5" value={toId} onChange={(e) => setToId(e.target.value)} />
         </div>
       </div>
       <div className="space-y-2">
-        <p className="text-xs text-gray-400">Propiedades (mínimo 3)</p>
+        <p className="text-xs text-pin-olive">Propiedades (mínimo 3)</p>
         {fields.map((f, i) => (
           <div key={i} className="flex gap-2">
             <input className="input w-40" placeholder="clave" value={f.k} onChange={(e) => setField(i, "k", e.target.value)} />
@@ -105,15 +105,15 @@ function Tab2() {
     <div className="space-y-4">
       <div className="flex gap-3 flex-wrap items-end">
         <div>
-          <label className="text-xs text-gray-400">Tipo (vacío = todos)</label>
+          <label className="text-xs text-pin-olive">Tipo (vacío = todos)</label>
           <select className="select w-44 mt-1" value={type} onChange={(e) => setType(e.target.value)}>
             <option value="">— Todos —</option>
             {REL_TYPES.map((t) => <option key={t}>{t}</option>)}
           </select>
         </div>
         <div>
-          <label className="text-xs text-gray-400">Límite</label>
-          <input className="input w-20 mt-1" type="number" value={limit} onChange={(e) => setLimit(e.target.value)} />
+          <label className="text-xs text-pin-olive">Límite</label>
+          <input className="input w-20 mt-1" type="number" value={limit} onChange={(e) => setLimit(parseInt(e.target.value) || 0)} />
         </div>
         <button className="btn-primary" onClick={fetch}>Consultar</button>
       </div>
@@ -153,7 +153,7 @@ function Tab3() {
   return (
     <div className="space-y-5">
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Actualizar props en 1 relación</p>
+        <p className="text-sm font-semibold text-pin-plum">Actualizar props en 1 relación</p>
         <input className="input w-40" placeholder="ID de la relación" value={relId} onChange={(e) => setRelId(e.target.value)} />
         {fields.map((f, i) => (
           <div key={i} className="flex gap-2">
@@ -166,7 +166,7 @@ function Tab3() {
       </div>
 
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Actualizar props en múltiples relaciones (por tipo)</p>
+        <p className="text-sm font-semibold text-pin-plum">Actualizar props en múltiples relaciones (por tipo)</p>
         <select className="select w-44" value={bulkType} onChange={(e) => setBulkType(e.target.value)}>
           {REL_TYPES.map((t) => <option key={t}>{t}</option>)}
         </select>
@@ -211,7 +211,7 @@ function Tab4() {
   return (
     <div className="space-y-5">
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Eliminar props de 1 relación</p>
+        <p className="text-sm font-semibold text-pin-plum">Eliminar props de 1 relación</p>
         <div className="flex gap-2">
           <input className="input w-36" placeholder="ID relación" value={relId} onChange={(e) => setRelId(e.target.value)} />
           <input className="input flex-1" placeholder="props (ej. closeFriend,isActive)" value={propsStr} onChange={(e) => setPropsStr(e.target.value)} />
@@ -220,7 +220,7 @@ function Tab4() {
       </div>
 
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Eliminar props de múltiples relaciones (por tipo)</p>
+        <p className="text-sm font-semibold text-pin-plum">Eliminar props de múltiples relaciones (por tipo)</p>
         <select className="select w-44" value={bulkType} onChange={(e) => setBulkType(e.target.value)}>
           {REL_TYPES.map((t) => <option key={t}>{t}</option>)}
         </select>
@@ -258,7 +258,7 @@ function Tab5() {
   return (
     <div className="space-y-5">
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Eliminar 1 relación</p>
+        <p className="text-sm font-semibold text-pin-plum">Eliminar 1 relación</p>
         <div className="flex gap-2">
           <input className="input w-40" placeholder="ID de la relación" value={relId} onChange={(e) => setRelId(e.target.value)} />
           <button className="btn-danger" onClick={submitSingle}>Eliminar</button>
@@ -266,17 +266,17 @@ function Tab5() {
       </div>
 
       <div className="card space-y-3">
-        <p className="text-sm font-semibold text-gray-200">Eliminar múltiples relaciones</p>
+        <p className="text-sm font-semibold text-pin-plum">Eliminar múltiples relaciones</p>
         <div className="flex gap-3 flex-wrap items-end">
           <div>
-            <label className="text-xs text-gray-400">Tipo</label>
+            <label className="text-xs text-pin-olive">Tipo</label>
             <select className="select w-44 mt-1" value={bulkType} onChange={(e) => setBulkType(e.target.value)}>
               {REL_TYPES.map((t) => <option key={t}>{t}</option>)}
             </select>
           </div>
           <div>
-            <label className="text-xs text-gray-400">Cantidad máxima</label>
-            <input className="input w-24 mt-1" type="number" value={bulkLimit} onChange={(e) => setBulkLimit(e.target.value)} />
+            <label className="text-xs text-pin-olive">Cantidad máxima</label>
+            <input className="input w-24 mt-1" type="number" value={bulkLimit} onChange={(e) => setBulkLimit(parseInt(e.target.value) || 0)} />
           </div>
           <button className="btn-danger" onClick={submitBulk}>Eliminar Múltiples</button>
         </div>
@@ -292,9 +292,12 @@ export default function Relationships() {
   const TabComp = tabComponents[tab];
 
   return (
-    <div className="space-y-4">
-      <h1>Gestión de Relaciones</h1>
-      <div className="flex gap-1 border-b border-gray-800 overflow-x-auto">
+    <div className="px-8 py-6 w-full space-y-4">
+      <div className="sticky top-0 z-10 bg-white/80 backdrop-blur-md border-b border-pin-fog/60 -mx-1 px-1 py-4 mb-2">
+        <h1 className="text-pin-plum font-bold text-xl">Gestión de Relaciones</h1>
+        <p className="text-pin-border text-sm">Crea, consulta, actualiza y elimina relaciones del grafo</p>
+      </div>
+      <div className="flex gap-1 border-b border-pin-fog overflow-x-auto">
         {TABS.map((t, i) => (
           <button key={i} onClick={() => setTab(i)} className={tab === i ? "tab-active" : "tab-inactive"}>
             {t}

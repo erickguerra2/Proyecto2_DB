@@ -98,7 +98,30 @@ export default function DataScience() {
         <div className="bg-white border border-pin-fog rounded-2xl p-5 space-y-3">
           <h2 className="text-pin-plum font-semibold">{result.nombre}</h2>
           <p className="text-xs text-pin-border">{result.filas.length} resultado(s)</p>
-          <Table rows={result.filas} />
+
+          {/* Visual bars for influence score */}
+          {result.filas[0]?.influenceScore !== undefined ? (() => {
+            const max = Math.max(...result.filas.map(r => Number(r.influenceScore) || 0));
+            return (
+              <div className="space-y-2">
+                {result.filas.map((r, i) => {
+                  const pct = max > 0 ? Math.round((Number(r.influenceScore) / max) * 100) : 0;
+                  return (
+                    <div key={i} className="flex items-center gap-3">
+                      <span className="text-xs text-pin-plum font-semibold w-32 truncate">
+                        {r.usuario}
+                        {r.verificado && <span className="ml-1 text-pin-focus">✓</span>}
+                      </span>
+                      <div className="flex-1 bg-pin-fog rounded-full h-3">
+                        <div className="bg-pin-red h-3 rounded-full transition-all" style={{ width: `${pct}%` }} />
+                      </div>
+                      <span className="text-xs font-bold text-pin-plum w-14 text-right">{r.influenceScore}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })() : <Table rows={result.filas} />}
         </div>
       )}
 

@@ -208,8 +208,8 @@ Genera aproximadamente:
 | q2 | Hashtags más usados en posts | Diego Patzán |
 | q3 | Usuarios que se siguen mutuamente | Erick Guerra |
 | q4 | Posts con mayor engagement | Erick Guerra |
-| q5 | Grupos con más posts publicados | Ihan |
-| q6 | Recomendación por intereses compartidos | Ihan |
+| q5 | Grupos con más posts publicados | Ihan Marroquin |
+| q6 | Recomendación por intereses compartidos | Ihan Marroquin |
 
 ---
 

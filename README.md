@@ -12,6 +12,7 @@ Proyecto 2 · Bases de Datos · 7mo Semestre
 ## Descripción
 
 SocialGraph es una red social modelada como grafo en Neo4j AuraDB. La aplicación permite crear, consultar, actualizar y eliminar nodos y relaciones directamente desde una interfaz web, además de ejecutar consultas Cypher predefinidas y algoritmos de análisis de grafos.
+[![Ver video](https://img.youtube.com/vi/4gMY9j_q3IA/0.jpg)](https://youtu.be/4gMY9j_q3IA)
 
 ---
 
